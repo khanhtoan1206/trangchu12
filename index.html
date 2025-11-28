@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khám phá Du lịch - Travel Tours</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+       <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+
+        <a class="navbar-brand d-flex align-items-center" href="index.html">
+            <img src="https://dainam.edu.vn/pic/New/images/2(2).png" alt="logo" class="logo-img">
+            <span class="ms-2 brand-name">Khánh Toàn</span>
+        </a>
+
+     
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarMenu" aria-controls="navbarMenu"
+                aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon">
+                <div></div>
+            </span>
+        </button>
+
+
+        <div class="collapse navbar-collapse" id="navbarMenu">
+            <ul class="navbar-nav ms-auto align-items-center">
+
+                <li class="nav-item"><a class="nav-link text-white" href="index.html">HOME</a></li>
+                <li class="nav-item"><a class="nav-link text-white" href="#tour-list-section">TOURS</a></li>
+                <li class="nav-item mx-2">
+                    <select id="language-switcher" class="form-select form-select-sm bg-dark text-white">
+                        <option value="vi">VIE</option>
+                        <option value="en">ENG</option>
+                    </select>
+                </li>
+
+                <li class="nav-item">
+                    <a class="btn btn-sm btn-outline-warning mx-2 button-effect" href="login.html">
+                        <i class="fas fa-user"></i> Login/Register
+                    </a>
+                </li>
+
+            </ul>
+        </div>
+        
+    </div>
+</nav>
+
+
+            </div>
+        </nav>
+
+        <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000">
+            <div class="carousel-inner hero-section">
+                <div class="carousel-item active" style="background-image: url('https://dulich3mien.vn/wp-content/uploads/2021/12/cau-rong-da-nang-phat-sang-ve-dem.jpg');">
+                    <div class="carousel-caption d-flex align-items-center justify-content-center h-100">
+                        <div>
+                            <h2>Khám phá vẻ đẹp Việt Nam</h2>
+                            <h1>Với các Tour Du lịch trọn gói</h1>
+                            <button class="btn btn-warning btn-lg mt-3 button-effect" onclick="document.getElementById('tour-list-section').scrollIntoView()">XEM TOURS</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-item" style="background-image: url('https://khoinguonsangtao.vn/wp-content/uploads/2022/09/hinh-anh-ha-noi-ve-dem.jpg');">
+                    <div class="carousel-caption d-flex align-items-center justify-content-center h-100">
+                        <div>
+                            <h2>Hành trình của bạn</h2>
+                            <h1>Đang chờ đợi</h1>
+                            <button class="btn btn-warning btn-lg mt-3 button-effect">ĐẶT NGAY</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-item" style="background-image: url('https://realbiz.vn/wp-content/uploads/2023/06/ha-long-bay-vinh-ha-long-la-mot-trong-nhung-diem-du-lich-noi-tieng-va-dep-nhat-o-viet-nam-1116x628.jpg');">
+                    <div class="carousel-caption d-flex align-items-center justify-content-center h-100">
+                        <div>
+                            <h2>Cảnh đẹp tuyệt vời</h2>
+                            <h1>Chất lượng hàng đầu</h1>
+                            <button class="btn btn-warning btn-lg mt-3 button-effect">XEM KHUYẾN MÃI</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+            </button>
+        </div>
+        </header>
+
+
+    <div class="container search-bar-container bg-light p-3 my-4 rounded shadow-sm">
+        <div class="row g-3">
+            <div class="col-md-3">
+                <input type="text" class="form-control" id="tour-name-search" placeholder="Tên Tour">
+            </div>
+            <div class="col-md-3">
+                <select class="form-select" id="destination-filter">
+                    <option value="">Địa điểm</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <select class="form-select" id="price-filter">
+                    <option value="">Giá (tất cả)</option>
+                    <option value="asc">Giá tăng dần</option>
+                    <option value="desc">Giá giảm dần</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <input type="number" class="form-control" id="duration-search" placeholder="Thời lượng (ngày)">
+            </div>
+            <div class="col-md-1">
+                <button class="btn btn-warning w-100 button-effect" id="apply-filter-btn">Tìm</button>
+            </div>
+            <div class="col-md-1">
+                <button class="btn btn-outline-secondary w-100 button-effect" id="reset-filter-btn">Reset</button>
+            </div>
+            </div>
+    </div>
+
+
+    <div class="container my-5" id="tour-list-section">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2> CÁC TOUR PHỔ BIẾN NHẤT</h2>
+
+            <div class="d-flex gap-2">
+                <button class="btn btn-info text-white button-effect" id="view-favorites-btn" data-bs-toggle="modal" data-bs-target="#favoritesModal">
+                    <i class="fas fa-heart"></i> Yêu thích (<span id="fav-count">0</span>)
+                </button>
+            </div>
+        </div>
+
+        <div id="tour-list" class="row row-cols-1 row-cols-md-4 g-4"></div>
+    </div>
+
+
+    <div class="modal fade" id="favoritesModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"> Danh sách Tour Yêu thích</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <ul id="favorite-list" class="list-group"></ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 99999;">
+        <div id="liveToast" class="toast" role="alert">
+            <div class="toast-header bg-success text-white">
+                <strong class="me-auto" id="toast-title">Thông báo</strong>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast"></button>
+            </div>
+            <div class="toast-body" id="toast-body">Nội dung thông báo</div>
+        </div>
+    </div>
+
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
